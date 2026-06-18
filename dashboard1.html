@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mom's Birthday Hub ✨</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%);
+            min-height: 100vh;
+            padding: 30px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Header Styling */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: #4A90E2; 
+            font-size: 2.2rem;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Navigation Tabs Container */
+        .tabs-container {
+            display: flex;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(5px);
+            padding: 8px;
+            border-radius: 30px;
+            margin-bottom: 25px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            z-index: 20;
+        }
+
+        /* Individual Tab Buttons */
+        .tab-btn {
+            flex: 1;
+            padding: 12px 10px;
+            border: none;
+            background: none;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #777;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        /* Active Tab Styling */
+        .tab-btn.active {
+            background-color: #FFB6C1; 
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 182, 193, 0.4);
+        }
+
+        /* Main Display Window */
+        .dashboard-content {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 3px dashed #FFB6C1; 
+            border-radius: 20px;
+            padding: 40px 30px;
+            max-width: 800px;
+            width: 100%;
+            min-height: 400px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            z-index: 10;
+        }
+
+        /* Tab Pages */
+        .tab-page {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .tab-page.active {
+            display: block;
+        }
+
+        h2 {
+            color: #4A90E2;
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+        }
+
+        /* Page 1: Cinema Styling */
+        .cinema-box {
+            text-align: center;
+            padding: 20px;
+        }
+        .cinema-link-btn {
+            display: inline-block;
+            margin-top: 20px;
+            background-color: #4A90E2;
+            color: white;
+            text-decoration: none;
+            padding: 15px 35px;
+            border-radius: 25px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(74, 144, 226, 0.3);
+            transition: transform 0.2s;
+        }
+        .cinema-link-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Polaroid Memory Wall Elements */
+        .polaroid-gallery {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+        .polaroid {
+            background: white;
+            padding: 12px 12px 28px 12px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+            transform: rotate(-3deg);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border-radius: 2px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .polaroid:nth-child(even) { 
+            transform: rotate(4deg); 
+        }
+        .polaroid:hover {
+            transform: scale(1.08) rotate(0deg);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+        }
+        .polaroid img {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border: 1px solid #eee;
+        }
+        .polaroid p {
+            text-align: center;
+            font-family: 'Segoe UI', sans-serif;
+            font-weight: 600;
+            margin-top: 12px;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        /* Page 2: Letter Styling */
+        .letter-box {
+            line-height: 1.8;
+            color: #444;
+            font-size: 1.05rem;
+            white-space: pre-line; 
+            background: rgba(255, 255, 255, 0.5);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #FFB6C1;
+        }
+
+        /* Puzzle Layout Wrapper */
+        .puzzle-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        /* The Board Grid (3x3) */
+        .puzzle-board {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            grid-template-rows: repeat(3, 100px);
+            gap: 2px;
+            background-color: #FFB6C1;
+            border: 3px solid #FFB6C1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Individual Empty Slots on the Board */
+        .puzzle-slot {
+            width: 100px;
+            height: 100px;
+            background-color: #fff;
+            border: 1px dashed #B5FFFC;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* The Scrambled Pieces Container */
+        .pieces-bank {
+            display: grid;
+            grid-template-columns: repeat(3, 105px);
+            gap: 15px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.6);
+            border: 2px dashed #4A90E2;
+            border-radius: 15px;
+            min-height: 340px;
+            justify-content: center;
+            align-content: center;
+        }
+
+        /* The Actual Draggable Piece */
+        .puzzle-piece {
+            width: 100px;
+            height: 100px;
+            cursor: grab;
+            border-radius: 6px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            background-size: 300px 300px; 
+            background-repeat: no-repeat;
+            transition: transform 0.1s ease;
+        }
+
+        .puzzle-piece:active {
+            cursor: grabbing;
+            transform: scale(0.95);
+        }
+
+        /* Win Screen Layout */
+        .victory-box {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: linear-gradient(135deg, #B5FFFC 0%, #FFDEE9 100%);
+            border: 2px solid #FFB6C1;
+            border-radius: 15px;
+            text-align: center;
+            color: #4A90E2;
+            animation: bounceIn 0.6s ease forwards;
+        }
+
+        /* Confetti Particles */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            z-index: 999;
+            top: -15px;
+            border-radius: 50%;
+            animation: confettiFall 3.5s linear forwards;
+            pointer-events: none;
+        }
+
+        /* Music Spinning Animation */
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .music-spinning {
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(105vh) rotate(450deg); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); opacity: 1; }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }   
+    </style>
+</head>
+<body>
+
+    <audio id="bgSong" loop>
+        <source src="mastani1.m4a" type="audio/mpeg">
+    </audio>
+
+    <header>
+        <h1>Happy Birthday, Mom! 🎂</h1>
+        <p>Your special digital space</p>
+    </header>
+
+    <div class="tabs-container">
+        <button class="tab-btn active" id="btn-cinema" onclick="switchTab('cinema')">🎬 Private Cinema</button>
+        <button class="tab-btn" id="btn-letter" onclick="switchTab('letter')">✉️ Thank You Letter</button>
+        <button class="tab-btn" id="btn-puzzle" onclick="switchTab('puzzle')">🧩 Photo Puzzle</button>
+        
+        <a href="https://digibouquet.vercel.app/bouquet/d00c1b8f-2e19-4b5f-aeb3-bfa5d269188f" target="_blank" class="tab-btn" style="line-height: normal;">🌸 Special Surprise</a>
+    </div>
+
+    <div class="dashboard-content">
+        
+        <div id="cinema" class="tab-page active">
+            <h2>🍿 Welcome to Your Private Cinema</h2>
+            <p>I put together something incredibly special for you. Grab some popcorn, sit back, and enjoy the show!</p>
+            
+            <div class="cinema-box">
+                <button onclick="openCinemaModal()" class="cinema-link-btn" style="border:none; cursor:pointer;">Click to Enter the Cinema 🎥</button>
+            </div>
+
+            <div id="cinemaModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 9999; justify-content: center; align-items: center; flex-direction: column;">
+                <button onclick="closeCinemaModal()" style="margin-bottom: 20px; background-color: #FFB6C1; color: white; border: 3px solid #fff; padding: 12px 30px; font-size: 1.2rem; font-weight: bold; border-radius: 25px; cursor: pointer; box-shadow: 0 4px 15px rgba(255,182,193,0.4); font-family: 'Segoe UI', sans-serif;">
+                    ⬅️ Back to Dashboard 🏠
+                </button>
+                <div style="width: 90%; max-width: 800px; height: 70vh; background: #000; border: 4px solid #FFB6C1; border-radius: 15px; overflow: hidden; box-shadow: 0 0 30px rgba(255,182,193,0.3);">
+                    </div>
+            </div>
+
+            <div class="polaroid-gallery">
+                <div class="polaroid" onclick="alert('🌸 Memory 1: Thank you for always listening to my crazy school rants and making me smile even when things get super stressful!')">
+                    <img src="fun.png" alt="Memory One">
+                    <p>Our Fun Days ✨</p>
+                </div>
+                <div class="polaroid" onclick="alert('💖 Memory 2: You are the absolute strongest person I know. I admire your strength and love you more than words can say!')">
+                    <img src="bestmom.jpeg" alt="Memory Two">
+                    <p>Best Mom Ever 🏆</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="letter" class="tab-page">
+            <h2>✉️ A Message From My Heart</h2>
+            <div class="letter-box">Hey Mom,
+
+Happy Birthday!! 🎉🎂 I hope you like this card (and hopefully I didn’t mess up the formatting or anything).
+
+I just wanted to write this to say thank you for literally everything you do for me. Like, seriously, you always understand me even when I’m being annoying or stressed out about school. It’s kinda crazy how you just know what’s up without me even saying it. Thank you for always having my back and supporting me no matter what. I’m so incredibly grateful to have you as my mom, and honestly, I don’t know what I’d do without you.
+
+I don’t really talk about this a lot, but I also wanted to thank you for how you handled everything after Dad passed away. I know it must have been so hard for you, but you stayed so strong for me and kept everything together. You’re literally a superhero for that, and I really look up to you.
+
+Anyway, I promise I’ll try to keep my room clean today and not argue with you since it’s your special day! You deserve the best birthday ever, all the cake, and a break from dealing with me.
+
+I built this website entirely from scratch just for you to show you how much you mean to me. I hope it brings a massive smile to your face!
+
+Love you the most,
+[Labhu❤️]</div>
+        </div> 
+
+        <div id="puzzle" class="tab-page">
+            <h2>🧩 The Jigsaw Challenge</h2>
+            <p style="margin-bottom: 20px; color: #666;">Drag and drop the scrambled pieces on the right into the correct slots on the left to reveal a special photo!</p>
+            
+            <div class="puzzle-container">
+                <div class="puzzle-board" id="puzzleBoard"></div>
+                <div class="pieces-bank" id="piecesBank"></div>
+            </div>
+
+            <div id="victoryMessage" class="victory-box">
+                <h3>🎉 You Solved It! Happy Birthday Mom! ❤️</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="musicControl" onclick="toggleMusic()" style="position: fixed; bottom: 20px; right: 20px; width: 55px; height: 55px; background-color: #FFB6C1; border: 3px solid #fff; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.15); z-index: 10005; transition: transform 0.3s ease;">
+        <span id="musicIcon" style="font-size: 1.6rem; transition: transform 0.2s ease; pointer-events: none;">🎵</span>
+    </div>
+
+    <script>
+        // 1. TAB SWITCHING
+        function switchTab(tabId) {
+            const pages = document.querySelectorAll('.tab-page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            const targetPage = document.getElementById(tabId);
+            if (targetPage) targetPage.classList.add('active');
+
+            const targetButton = document.getElementById('btn-' + tabId);
+            if (targetButton) targetButton.classList.add('active');
+        }
+
+        // 2. VIDEO POPUP SYSTEM WITH AUDIO DESTRUCTION DELETION TRICK
+        const PORTAL_URL = "cinema.mp4";
+
+        function openCinemaModal() {
+            const modal = document.getElementById("cinemaModal");
+            const videoContainer = document.querySelector("#cinemaModal div[style*='background: #000']");
+            videoContainer.innerHTML = `<iframe id="cinemaFrame" src="${PORTAL_URL}" style="width: 100%; height: 100%; border: none;"></iframe>`;
+            modal.style.display = "flex";
+        }
+
+        function closeCinemaModal() {
+            document.getElementById("cinemaModal").style.display = "none";
+            const videoContainer = document.querySelector("#cinemaModal div[style*='background: #000']");
+            videoContainer.innerHTML = ""; 
+        }
+
+        // 3. BACKGROUND MUSIC LOGIC
+        let isPlaying = false;
+        const song = document.getElementById("bgSong");
+        const musicIcon = document.getElementById("musicIcon");
+        const musicBtn = document.getElementById("musicControl");
+
+        function toggleMusic() {
+            if (!isPlaying) {
+                song.play().then(() => {
+                    isPlaying = true;
+                    musicIcon.innerHTML = "💿";
+                    musicIcon.classList.add("music-spinning");
+                    musicBtn.style.backgroundColor = "#4A90E2";
+                }).catch(err => console.log("Playback blocked:", err));
+            } else {
+                song.pause();
+                isPlaying = false;
+                musicIcon.innerHTML = "🎵";
+                musicIcon.classList.remove("music-spinning");
+                musicBtn.style.backgroundColor = "#FFB6C1";
+            }
+        }
+
+        // 4. JIGSAW PUZZLE SYSTEM
+        const PUZZLE_IMAGE = "gift photo.jpeg"; 
+        const board = document.getElementById("puzzleBoard");
+        const bank = document.getElementById("piecesBank");
+        const victoryBox = document.getElementById("victoryMessage");
+
+        let pieces = Array.from({ length: 9 }, (_, i) => i);
+        let scrambledPieces = [...pieces].sort(() => Math.random() - 0.5);
+
+        for (let i = 0; i < 9; i++) {
+            const slot = document.createElement("div");
+            slot.classList.add("puzzle-slot");
+            slot.dataset.index = i; 
+            slot.addEventListener("dragover", e => e.preventDefault());
+            slot.addEventListener("drop", handleDrop);
+            board.appendChild(slot);
+        }
+
+        scrambledPieces.forEach(index => {
+            const piece = document.createElement("div");
+            piece.classList.add("puzzle-piece");
+            piece.id = `piece-${index}`;
+            piece.draggable = true;
+            piece.style.backgroundImage = `url('${PUZZLE_IMAGE}')`;
+
+            const row = Math.floor(index / 3);
+            const col = index % 3;
+            piece.style.backgroundPosition = `-${col * 100}px -${row * 100}px`;
+
+            piece.addEventListener("dragstart", e => {
+                e.dataTransfer.setData("text/plain", piece.id);
+            });
+            bank.appendChild(piece);
+        });
+
+        bank.addEventListener("dragover", e => e.preventDefault());
+        bank.addEventListener("drop", e => {
+            e.preventDefault();
+            const id = e.dataTransfer.getData("text/plain");
+            const piece = document.getElementById(id);
+            if (piece) bank.appendChild(piece);
+            checkWinCondition();
+        });
+
+        function handleDrop(e) {
+            e.preventDefault();
+            const id = e.dataTransfer.getData("text/plain");
+            const piece = document.getElementById(id);
+            if (this.children.length === 0 && piece) {
+                this.appendChild(piece);
+                checkWinCondition();
+            }
+        }
+
+        function checkWinCondition() {
+            const slots = document.querySelectorAll(".puzzle-slot");
+            let matchCount = 0;
+
+            slots.forEach(slot => {
+                if (slot.children.length > 0) {
+                    const pieceId = slot.children[0].id;
+                    const pieceIndex = pieceId.split("-")[1];
+                    if (slot.dataset.index === pieceIndex) matchCount++;
+                }
+            });
+
+            if (matchCount === 9) {
+                victoryBox.style.display = "block";
+                board.style.border = "3px solid #4A90E2"; 
+                
+                for (let i = 0; i < 60; i++) {
+                    let confetti = document.createElement("div");
+                    confetti.classList.add("confetti");
+                    confetti.style.left = Math.random() * 100 + "vw";
+                    confetti.style.backgroundColor = ["#FFB6C1", "#B5FFFC", "#FFDEE9", "#FFD700", "#4A90E2"][Math.floor(Math.random() * 5)];
+                    confetti.style.animationDelay = Math.random() * 1.8 + "s";
+                    confetti.style.width = Math.random() * 8 + 7 + "px";
+                    confetti.style.height = confetti.style.width;
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 4000);
+                }
+            } else {
+                victoryBox.style.display = "none";
+            }
+        }
+
+        // 5. FLOATING HEART CLICK EFFECTS
+        document.body.addEventListener('click', function(e) {
+            // Block heart creation if clicking the navigation tabs container or music control circle
+            if (e.target.closest('.tabs-container') || e.target.closest('#musicControl')) return;
+
+            const heart = document.createElement('span');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'absolute';
+            heart.style.left = e.pageX + 'px';
+            heart.style.top = e.pageY + 'px';
+            heart.style.fontSize = Math.random() * 10 + 16 + 'px';
+            heart.style.pointerEvents = 'none';
+            heart.style.opacity = '1';
+            heart.style.zIndex = '1000';
+            heart.style.transition = 'all 0.8s cubic-bezier(0.075, 0.82, 0.165, 1)';
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.style.transform = 'translateY(-50px) scale(1.3) rotate(' + (Math.random() * 40 - 20) + 'deg)';
+                heart.style.opacity = '0';
+            }, 15);
+            
+            setTimeout(() => heart.remove(), 800);
+        });
+    </script>
+</body>
+</html>
